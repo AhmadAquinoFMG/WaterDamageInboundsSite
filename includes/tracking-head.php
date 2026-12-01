@@ -1,3 +1,17 @@
+<script>
+// Capture NewsBreak click ID from URL and store in cookie
+(function() {
+  var urlParams = new URLSearchParams(window.location.search);
+  var nbCid = urlParams.get('newsbreak_cid');
+  if (nbCid) {
+    // Store in cookie for 30 days
+    var expires = new Date();
+    expires.setDate(expires.getDate() + 30);
+    document.cookie = "newsbreak_cid=" + encodeURIComponent(nbCid) + "; expires=" + expires.toUTCString() + "; path=/; SameSite=Lax";
+  }
+})();
+</script>
+
 <?php if (!empty($config['ga4_id'])): ?>
 <script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($config['ga4_id']) ?>"></script>
 <script>

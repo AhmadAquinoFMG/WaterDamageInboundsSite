@@ -49,6 +49,8 @@ Each tracking tag loads only if its ID is set in `config.php`. Every call button
 - **Google:** `gtag('event', 'click_to_call')`
 - **TikTok:** `ttq.track('Contact')`
 
+**NewsBreak:** if the URL has a `newsbreak_cid` parameter, its value is saved in a `newsbreak_cid` cookie for 30 days. This snippet always runs, whatever is set in `config.php`.
+
 ## Project structure
 
 ```
