@@ -37,6 +37,8 @@ $photos = [
   <meta property="og:title" content="<?= e($config['page_title']) ?>">
   <meta property="og:description" content="<?= e($config['meta_description']) ?>">
   <meta property="og:site_name" content="<?= e($config['site_name']) ?>">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta name="theme-color" content="#e10600">
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="assets/css/style.css">
   <?php include __DIR__ . '/includes/tracking-head.php'; ?>
