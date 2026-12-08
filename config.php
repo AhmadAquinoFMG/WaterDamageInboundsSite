@@ -17,6 +17,7 @@ return [
     'meta_pixel_id'  => '',   // e.g. 1234567890
     'ga4_id'         => '',   // e.g. G-XXXXXXX or AW-XXXXXXX
     'tiktok_pixel_id'=> '',   // e.g. CXXXXXXXXXXXX
+    'newsbreak_pixel_id' => 'ID-2032976397015900162',
 
     // CallGrid dynamic number insertion — swaps the number above for a tracking number
     // from the campaign source's number pool. Leave either ID empty to disable.

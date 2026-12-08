@@ -35,6 +35,24 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=<?= e($config['meta_pixel_id']) ?>&ev=PageView&noscript=1"></noscript>
 <?php endif; ?>
 
+<?php if (!empty($config['newsbreak_pixel_id'])): ?>
+<script>
+!(function (e, n, t, i, p, a, s) {
+  e[i] ||
+    (((p = e[i] =
+      function () {
+        p.process ? p.process.apply(p, arguments) : p.queue.push(arguments);
+      }).queue = []),
+    (p.t = +new Date()),
+    ((a = n.createElement(t)).async = 1),
+    (a.src = 'https://static.newsbreak.com/business/tracking/nbpixel.js?t=' + 864e5 * Math.ceil(new Date() / 864e5)),
+    (s = n.getElementsByTagName(t)[0]).parentNode.insertBefore(a, s));
+})(window, document, 'script', 'nbpix'),
+  nbpix('init', <?= json_encode($config['newsbreak_pixel_id']) ?>),
+  nbpix('event', 'pageload');
+</script>
+<?php endif; ?>
+
 <?php if (!empty($config['tiktok_pixel_id'])): ?>
 <script>
 !function (w, d, t) {

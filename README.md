@@ -27,6 +27,7 @@ All settings live in [config.php](config.php):
 | `meta_pixel_id` | Meta (Facebook) Pixel ID. Leave empty to disable |
 | `ga4_id` | Google Analytics (`G-…`) or Google Ads (`AW-…`) ID. Leave empty to disable |
 | `tiktok_pixel_id` | TikTok Pixel ID. Leave empty to disable |
+| `newsbreak_pixel_id` | NewsBreak Pixel ID (fires `pageload`). Leave empty to disable |
 | `callgrid_organization_id`, `callgrid_campaign_source_id` | CallGrid IDs for dynamic number insertion. Leave either empty to disable |
 | `allow_phone_override` | When `true`, the number can be changed from the URL (see below) |
 
