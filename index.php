@@ -166,12 +166,14 @@ $photos = [
   </div>
 </div>
 
+<?php include __DIR__ . '/includes/callgrid.php'; ?>
 <script>
   // Fire a conversion event on every call click (only for pixels that are configured).
   document.querySelectorAll('.js-call').forEach(function (el) {
     el.addEventListener('click', function () {
+      var phone = el.getAttribute('href').replace(/^tel:/, '');
       try { if (window.fbq) fbq('track', 'Contact'); } catch (e) {}
-      try { if (window.gtag) gtag('event', 'click_to_call', { phone: <?= json_encode($phoneTel) ?> }); } catch (e) {}
+      try { if (window.gtag) gtag('event', 'click_to_call', { phone: phone }); } catch (e) {}
       try { if (window.ttq) ttq.track('Contact'); } catch (e) {}
     });
   });

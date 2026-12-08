@@ -27,9 +27,10 @@ All settings live in [config.php](config.php):
 | `meta_pixel_id` | Meta (Facebook) Pixel ID. Leave empty to disable |
 | `ga4_id` | Google Analytics (`G-…`) or Google Ads (`AW-…`) ID. Leave empty to disable |
 | `tiktok_pixel_id` | TikTok Pixel ID. Leave empty to disable |
+| `callgrid_organization_id`, `callgrid_campaign_source_id` | CallGrid IDs for dynamic number insertion. Leave either empty to disable |
 | `allow_phone_override` | When `true`, the number can be changed from the URL (see below) |
 
-> **Before going live:** `phone_tel` ships as the placeholder `+10000000000`. Replace it, or the call buttons will dial nowhere.
+> `phone_tel` is set to `+18554639791`. Every page load starts on this number, and it's also the fallback when the CallGrid pool runs out of numbers.
 
 ### Per-source phone numbers
 
@@ -40,6 +41,12 @@ https://yourdomain.com/?phone=+18885551234&display=(888)%20555-1234
 ```
 
 The number is checked first: it must be 10 to 15 digits, with an optional leading `+`. If it fails the check, the page uses the number from `config.php`.
+
+## CallGrid number pool
+
+The page loads CallGrid as soon as it opens, using the **Water Damage - 1st Party Traffic** campaign source. Every call button starts on the number from `phone_tel` in `config.php`. When CallGrid assigns a tracking number from the pool, the buttons switch to it. If the pool runs out of numbers, or CallGrid is slow or blocked, no tracking number arrives and the buttons keep the number from `config.php` (`+18554639791`).
+
+Code: [includes/callgrid.php](includes/callgrid.php). To show the number as text anywhere on the page, wrap it in an element with the class `js-phone-display`. CallGrid updates it the same way it updates the buttons.
 
 ## Tracking
 
