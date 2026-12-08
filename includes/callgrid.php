@@ -23,8 +23,21 @@
     if (event.detail && event.detail.phoneNumber) applyNumber(event.detail.phoneNumber);
   });
 
+  // CallGrid reads nb_cid from the page URL. If a returning visitor lands
+  // without it, put the stored click ID (cookie set in tracking-head.php)
+  // back on the URL before CallGrid loads.
+  function restoreClickId() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('nb_cid')) return;
+    var match = document.cookie.match(/(?:^|;\s*)nb_cid=([^;]*)/);
+    if (!match) return;
+    params.set('nb_cid', decodeURIComponent(match[1]));
+    history.replaceState(null, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+  }
+
   function loadCallGrid() {
     if (document.querySelector('script[src*="callgrid.com"]')) return;
+    restoreClickId();
     var script = document.createElement('script');
     script.src = 'https://cdn.callgrid.com/callgrid.js';
     script.dataset.organizationId = <?= json_encode($config['callgrid_organization_id']) ?>;
