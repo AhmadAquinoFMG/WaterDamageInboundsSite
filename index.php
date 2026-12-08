@@ -4,6 +4,9 @@ require __DIR__ . '/includes/bootstrap.php';
 $check = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $phoneIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.6 3 3.9 5.3 6.9 6.9l2.3-2.3c.4-.4 1-.6 1.6-.4 1 .3 2 .5 3 .5.8 0 1.6.7 1.6 1.6V20c0 .9-.7 1.6-1.6 1.6C10.5 21.6 2.4 13.5 2.4 3.6 2.4 2.7 3.1 2 4 2h2.9c.9 0 1.6.7 1.6 1.6 0 1 .2 2 .5 3 .2.6 0 1.2-.4 1.6l-2 2.2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>';
 
+// Visible phone number; includes/callgrid.php swaps the text when a tracking number is assigned.
+$num = '<span class="js-phone-display">' . e($phoneDisplay) . '</span>';
+
 $situations = [
     'Burst pipes &amp; plumbing leaks',
     'Flooded basement / crawlspace',
@@ -67,7 +70,7 @@ $photos = [
         <div class="wd2-ctaRow">
           <a class="wd2-call js-call" href="<?= e($telHref) ?>">
             <?= $phoneIcon ?>
-            Call Now – Free Quote
+            Call <?= $num ?>
           </a>
           <a class="wd2-secondary js-call" href="<?= e($telHref) ?>">
             Speak to a Specialist
@@ -103,7 +106,7 @@ $photos = [
           <?php endforeach; ?>
         </ul>
         <div class="wd2-card-cta">
-          <a class="wd2-call js-call" href="<?= e($telHref) ?>">📞 Call Now – Free Quote</a>
+          <a class="wd2-call js-call" href="<?= e($telHref) ?>">📞 Call <?= $num ?></a>
           <p class="wd2-p">Available 24/7 • No obligation • Fast response for active emergencies</p>
         </div>
       </div>
@@ -141,7 +144,7 @@ $photos = [
     <section class="wd2-card wd2-final">
       <h2>Don’t Wait — Water Damage Gets Worse Fast</h2>
       <p>If you see wet drywall, ceiling stains, or warped floors, call now to reduce mold risk and prevent higher repair costs.</p>
-      <a class="wd2-call js-call" href="<?= e($telHref) ?>">📞 Call Now – Free Quote</a>
+      <a class="wd2-call js-call" href="<?= e($telHref) ?>">📞 Call <?= $num ?></a>
     </section>
 
     <!-- DISCLAIMER -->
@@ -160,7 +163,7 @@ $photos = [
       <strong>24/7 Water Damage Help</strong>
       <a class="js-call" href="<?= e($telHref) ?>">
         <?= $phoneIcon ?>
-        Call Now
+        <?= $num ?>
       </a>
     </div>
   </div>

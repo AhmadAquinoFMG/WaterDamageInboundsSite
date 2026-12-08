@@ -89,7 +89,8 @@ body{background:#f4f7fb}
 }
 .wd2-sticky-inner{max-width:1040px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .wd2-sticky strong{color:#fff;font-size:13px}
-.wd2-sticky a{padding:12px 14px;border-radius:14px;background:#e10600;color:#fff;text-decoration:none;font-weight:950;display:inline-flex;gap:8px;align-items:center}
+.js-phone-display{white-space:nowrap}
+.wd2-sticky a{white-space:nowrap;padding:12px 14px;border-radius:14px;background:#e10600;color:#fff;text-decoration:none;font-weight:950;display:inline-flex;gap:8px;align-items:center}
 .wd2-sticky a svg{width:18px;height:18px}
 
 @media (max-width: 920px){

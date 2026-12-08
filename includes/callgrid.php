@@ -9,8 +9,13 @@
     document.querySelectorAll('.js-call').forEach(function (el) {
       el.href = 'tel:' + tel;
     });
+    var digits = tel.replace(/\D/g, '');
+    if (digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1);
+    var pretty = digits.length === 10
+      ? '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6)
+      : number;
     document.querySelectorAll('.js-phone-display').forEach(function (el) {
-      el.textContent = number;
+      el.textContent = pretty;
     });
   }
 
