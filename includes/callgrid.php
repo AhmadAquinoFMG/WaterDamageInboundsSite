@@ -23,15 +23,23 @@
     if (event.detail && event.detail.phoneNumber) applyNumber(event.detail.phoneNumber);
   });
 
-  // CallGrid reads nb_cid from the page URL. If a returning visitor lands
-  // without it, put the stored click ID (cookie set in tracking-head.php)
-  // back on the URL before CallGrid loads.
+  // CallGrid reads the click ID from the page URL as both nb_cid and
+  // newsbreak_cid. Take it from whichever is present and make sure both
+  // parameters are on the URL before CallGrid loads.
+  var CLICK_ID_PARAMS = ['nb_cid', 'newsbreak_cid'];
+
   function restoreClickId() {
     var params = new URLSearchParams(window.location.search);
-    if (params.get('nb_cid')) return;
-    var match = document.cookie.match(/(?:^|;\s*)nb_cid=([^;]*)/);
-    if (!match) return;
-    params.set('nb_cid', decodeURIComponent(match[1]));
+    var clickId = params.get('nb_cid') || params.get('newsbreak_cid');
+    if (!clickId) return;
+    var changed = false;
+    CLICK_ID_PARAMS.forEach(function (name) {
+      if (!params.get(name)) {
+        params.set(name, clickId);
+        changed = true;
+      }
+    });
+    if (!changed) return;
     history.replaceState(null, '', window.location.pathname + '?' + params.toString() + window.location.hash);
   }
 
